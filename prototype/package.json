@@ -1,0 +1,13 @@
+{
+  "name": "pileup-prototype",
+  "version": "1.0.0",
+  "description": "PileUp 0.1, prototipo del diccionario",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "dependencies": {
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1"
+  },
+  "private": true
+}
