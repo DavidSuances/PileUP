@@ -13,6 +13,7 @@ Un diccionario español y chino con listas de vocabulario, exámenes con repetic
 - **Sin revisión manual.** Todo se construye programando con IA. La calidad del diccionario se protege con verificación automática: dos modelos traducen cada entrada y deben coincidir, contraste con Wiktionary, retrotraducción, marca de confianza visible y botón «reportar error».
 - **Audio guardado en el dispositivo, nunca en la nube.** Un audio por sílaba con tono (unas 1.300). Las palabras y frases se leen sílaba a sílaba, como en Pleco. La lectura de cada carácter sale de la palabra en el diccionario (行 xíng o háng) y los cambios de tono se aplican en el código (你好 suena ní hǎo). La voz del sistema queda como reserva.
 - **Carrera con respuestas objetivas.** En la carrera no hay autoevaluación: la app corrige. Los resultados alimentan la repetición espaciada de cada jugador.
+- **Colores por tono en caracteres y pinyin.** Paleta por defecto: Google (1.º azul, 2.º verde, 3.º amarillo, 4.º rojo, neutro gris), con los tonos que Google usa para texto para que se lean en claro y en oscuro. Ajustes como en Pleco: paletas Google, Clásica, Sin color y Personalizada (color por tono, por separado en modo claro y oscuro), y activar o no el color en caracteres y en pinyin.
 - **Fuera del proyecto:** los diccionarios con licencia de Pleco (Oxford, ABC, Guifan...). Solo datos abiertos.
 
 ## Piezas, en orden de construcción
