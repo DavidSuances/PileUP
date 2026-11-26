@@ -14,7 +14,20 @@ Versión 0.1, prototipo. Funciona:
 
 El plan completo está en [docs/plan.md](docs/plan.md).
 
-## Probar el prototipo
+## La app (carpeta `app/`)
+
+Expo con Expo Router: una sola base de código para web, iPhone y Android.
+
+```bash
+cd app
+npm install
+cp .env.example .env   # y rellena los dos valores de Supabase
+npx expo start         # pulsa w para la web
+```
+
+Publicación web: Vercel, con la carpeta raíz `app` (ver `app/vercel.json`).
+
+## Probar el prototipo 0.1
 
 ```bash
 cd prototype

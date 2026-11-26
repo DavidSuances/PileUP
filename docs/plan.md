@@ -2,6 +2,8 @@
 
 Actualizado: 2026-11-26
 
+Tecnología: Expo (una sola base de código para web, iPhone y Android), Vercel para la web, Supabase para cuentas y datos.
+
 ## Qué es
 
 Un diccionario español y chino con listas de vocabulario, exámenes con repetición espaciada, un fondo de caracteres conocidos que genera frases a tu medida, y un modo carrera entre dos amigos subiendo el Taishan (泰山).
@@ -18,7 +20,7 @@ Un diccionario español y chino con listas de vocabulario, exámenes con repetic
 | # | Pieza | Tamaño | Estado |
 | --- | --- | --- | --- |
 | 0 | Prototipo: búsqueda, tonos, audio del sistema, trazos, práctica, una lista | S | hecho |
-| 1 | Base real: app web instalable, alojamiento, cuentas y base de datos | S | pendiente |
+| 1 | Base real: app web instalable, alojamiento, cuentas y base de datos | S | en curso: esqueleto Expo hecho; faltan claves de Supabase y publicación en Vercel |
 | 2 | Diccionario completo: CC-CEDICT, español con IA, verificación automática | M | pendiente |
 | 3 | Listas: varias, compartibles, listas del HSK importables | S | pendiente |
 | 4 | Exámenes con repetición espaciada (FSRS), varios modos, autoevaluación | M | pendiente |
