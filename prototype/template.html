@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PileUp · diccionario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively study companion, confident and warm, never childish
+   IDEA: the 田字格 practice sheet, a pile of red-ruled character squares
+   PICTURE: the looked-up word as large ruled tiles where strokes draw themselves
+   COLOUR and TYPE: vermilion seal field, white paper tiles, ink black, sun yellow accent; Outfit + Inter + Noto Sans SC
+   LAYOUT: red band with name and search, the word card as the working picture, list and sample words below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1b1a19,#f3efe9);--muted:light-dark(#5e5852,#b7afa6);--red:#c8322a;--red2:light-dark(#a8261f,#e0544a);--sun:#ffd23f;--line:light-dark(#e7e2dc,#2e2b28);--card:light-dark(#ffffff,#1d1b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.top{background:var(--red);color:#fff;padding-bottom:clamp(76px,9vw,108px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(34px,5vw,52px)/1.05 Outfit,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+h1 b{color:var(--sun);font-weight:800}
+.sub{margin:0 0 20px;opacity:.9;max-width:60ch}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input[type=search]{flex:1 1 260px;font:16px Inter,sans-serif;padding:13px 16px;border-radius:12px;border:0;min-height:48px;background:#fff;color:#1b1a19}
+input:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:0;cursor:pointer}
+.go{background:var(--sun);color:#1b1a19}
+.card{margin-top:calc(-1 * clamp(48px,6vw,76px));background:var(--card);border-radius:20px;box-shadow:0 18px 40px rgba(60,20,10,.18);padding:clamp(18px,3vw,32px);border:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.py{font:600 clamp(22px,3vw,30px)/1.2 Inter,sans-serif;margin:0}
+.t1{color:#d6453b}.t2{color:#d88a00}.t3{color:#2f8a3b}.t4{color:#2c62c9}.t5{color:var(--muted)}
+.es{font-size:18px;margin:4px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ghost[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px}
+.tile{display:grid;gap:8px;justify-items:center}
+.grid{width:min(220px,40vw);aspect-ratio:1;background:#fff;border:2px solid var(--red);border-radius:6px;position:relative}
+.grid svg.rule{position:absolute;inset:0;width:100%;height:100%}
+.grid .hw{position:absolute;inset:0}
+.tile .row{display:flex;gap:6px}
+.tile button{min-height:40px;padding:0 12px;font-size:14px}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+.msg{min-height:1.5em;font-size:14px;color:var(--red2);margin:8px 0 0}
+h2{font:700 24px/1.2 Outfit,sans-serif;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:500}
+.chip span{font-family:"Noto Sans SC",sans-serif;font-size:18px;margin-right:6px}
+.empty{color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.grid{width:min(140px,36vw)}.tiles{gap:12px}.tile button{padding:0 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Pile<b>Up</b></h1>
+  <p class="sub">Diccionario español y chino. Busca en español, en pinyin o con caracteres.</p>
+  <form id="f" role="search"><label for="q" style="position:absolute;left:-9999px">Buscar</label>
+    <input id="q" type="search" placeholder="estudiar, xuexi o 学习" autocomplete="off">
+    <button class="go" type="submit">Buscar</button></form>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <section class="card" id="card" aria-live="polite"></section>
+  <p class="msg" id="msg"></p>
+</div></main>
+
+<section class="band" style="padding-top:8px"><div class="wrap cols">
+  <div><h2>Mi lista</h2><div class="chips" id="list"></div></div>
+  <div><h2>Palabras para probar</h2><div class="chips" id="sample"></div></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Versión 0.1 de prueba: 34 palabras del HSK 1 (Hanyu Shuiping Kaoshi, el examen oficial de chino), traducciones generadas con IA. Orden de trazos: Hanzi Writer y datos de Make Me a Hanzi (licencia Arphic). El audio usa la voz china de tu dispositivo.</div></footer>
+
+<script>__HW__</script>
+<script>
+{
+const WORDS=__WORDS__;
+const STROKES=__STROKES__;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9一-鿿]/g,'');
+const TONES={1:'̄',2:'́',3:'̌',4:'̀'};
+function tone(syl){const d=syl.normalize('NFD');for(const k in TONES)if(d.includes(TONES[k]))return k;return 5}
+const V='aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ';
+const SYL=new RegExp(`(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[${V}]+(ng(?![${V}])|n(?![${V}])|r(?![${V}]))?`,'gi');
+function pyHtml(py){return py.replace(SYL,m=>`<span class="t${tone(m)}">${esc(m)}</span>`)}
+let store={list:[]};
+try{store=JSON.parse(localStorage.getItem('pileup')||'{"list":[]}')}catch(e){}
+const save=()=>{try{localStorage.setItem('pileup',JSON.stringify(store))}catch(e){}};
+let current=null,writers=[];
+
+function find(q){
+  const p=plain(q);if(!p)return null;
+  return WORDS.find(w=>w[0]===q.trim())
+   ||WORDS.find(w=>plain(w[1])===p)
+   ||WORDS.find(w=>w[2].split(';').some(m=>plain(m)===p))
+   ||WORDS.find(w=>plain(w[2]).includes(p)||plain(w[1]).startsWith(p)||w[0].includes(q.trim()));
+}
+
+const RULE=`<svg class="rule" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#c8322a" stroke-opacity=".35" stroke-width=".6" stroke-dasharray="3 3"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg>`;
+
+function show(w){
+  current=w;$('#msg').textContent='';
+  const inList=store.list.includes(w[0]);
+  $('#card').innerHTML=`<div class="head"><div><p class="py">${pyHtml(w[1])}</p><p class="es">${esc(w[2])}</p></div>
+   <div class="acts"><button class="ghost" id="say" type="button">Escuchar</button>
+   <button class="ghost" id="all" type="button">Ver trazos</button>
+   <button class="ghost" id="add" type="button" aria-pressed="${inList}">${inList?'En mi lista':'Añadir a mi lista'}</button></div></div>
+   <div class="tiles">${[...w[0]].map((c,i)=>`<div class="tile"><div class="grid">${RULE}<div class="hw" id="hw${i}"></div></div>
+   <div class="row"><button class="ghost" data-anim="${i}" type="button">Trazos</button><button class="ghost" data-quiz="${i}" type="button">Practicar</button></div></div>`).join('')}</div>
+   <p class="note" id="qnote">Pulsa «Practicar» y dibuja los trazos en orden dentro de la cuadrícula.</p>`;
+  const size=$('#hw0').clientWidth||200;
+  writers=[...w[0]].map((c,i)=>HanziWriter.create('hw'+i,c,{width:size,height:size,padding:size*.08,
+    showOutline:true,strokeColor:'#1b1a19',radicalColor:'#c8322a',outlineColor:'#e9e4de',drawingColor:'#2c62c9',highlightColor:'#ffd23f',
+    strokeAnimationSpeed:1.2,delayBetweenStrokes:180,
+    charDataLoader:(ch,ok,fail)=>STROKES[ch]?ok(STROKES[ch]):fail('sin datos')}));
+  $('#say').onclick=()=>say(w[0]);
+  $('#all').onclick=()=>animateFrom(0);
+  $('#add').onclick=()=>{const i=store.list.indexOf(w[0]);i<0?store.list.push(w[0]):store.list.splice(i,1);save();renderList();show(w)};
+  $('#card').querySelectorAll('[data-anim]').forEach(b=>b.onclick=()=>writers[+b.dataset.anim].animateCharacter());
+  $('#card').querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{const i=+b.dataset.quiz;
+    $('#qnote').textContent='Dibuja el carácter '+(i+1)+', trazo a trazo.';
+    writers[i].quiz({onComplete:s=>{$('#qnote').textContent=s.totalMistakes?`Hecho, con ${s.totalMistakes} fallo${s.totalMistakes>1?'s':''}. Vuelve a intentarlo cuando quieras.`:'¡Perfecto, sin fallos!'}})});
+  animateFrom(0);
+}
+function animateFrom(i){if(i<writers.length)writers[i].animateCharacter({onComplete:()=>animateFrom(i+1)})}
+
+function say(text){
+  try{
+    const synth=window.speechSynthesis;if(!synth)throw 0;
+    synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.8;
+    const v=synth.getVoices().find(v=>/^zh(-|_)?(CN|Hans)?/i.test(v.lang));if(v)u.voice=v;
+    else if(synth.getVoices().length)$('#msg').textContent='Tu dispositivo no tiene una voz china instalada: añádela en los ajustes de idioma.';
+    synth.speak(u);
+  }catch(e){$('#msg').textContent='Este navegador no permite reproducir voz.'}
+}
+
+function chip(w){return `<button class="chip" type="button" data-w="${esc(w[0])}"><span>${esc(w[0])}</span>${esc(w[2].split(';')[0])}</button>`}
+function renderList(){
+  const ws=store.list.map(h=>WORDS.find(w=>w[0]===h)).filter(Boolean);
+  $('#list').innerHTML=ws.length?ws.map(chip).join(''):'<p class="empty">Aún vacía. Pulsa «Añadir a mi lista» en cualquier palabra.</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){show(WORDS.find(w=>w[0]===b.dataset.w));window.scrollTo({top:0,behavior:'smooth'})}});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value;const w=find(q);
+  if(w)show(w);else $('#msg').textContent=`«${q}» aún no está en este diccionario de prueba.`});
+$('#sample').innerHTML=WORDS.map(chip).join('');
+renderList();show(WORDS[0]);
+}
+</script>
+</body>
+</html>
